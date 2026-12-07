@@ -6,6 +6,6 @@ export type Story = { kind: Kind; line: string; task: string; counts: Counts }
 
 declare module 'claude-code' {
   interface PluginState {
-    replay: { story: Story }
+    replay: { story: Story; isOpen: boolean }
   }
 }

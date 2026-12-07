@@ -1,6 +1,6 @@
 # replay
 
-A Claude Code mod: `/replay` opens a small window where a pixel Claude does what your session is doing, with subtitles.
+A Claude Code mod: `/replay` shows a small box above the prompt where a pixel Claude does what your session is doing, with subtitles.
 
 | Claude is | You see |
 |---|---|
@@ -13,7 +13,7 @@ A Claude Code mod: `/replay` opens a small window where a pixel Claude does what
 | done | sparkles |
 
 Under the picture: the current step, your task (first line of the last prompt) and a count of what was done this turn.
-Run `/replay` again or press Esc to close it. The picture needs the terminal; subagents' work is not shown.
+Run `/replay` again to hide it. The picture needs the terminal; subagents' work is not shown.
 
 ## Install
 
