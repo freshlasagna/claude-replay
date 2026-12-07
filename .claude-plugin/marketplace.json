@@ -1,0 +1,5 @@
+{
+  "name": "claude-replay",
+  "owner": { "name": "freshlasagna" },
+  "plugins": [{ "name": "replay", "source": "./" }]
+}
