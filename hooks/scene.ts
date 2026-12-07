@@ -1,8 +1,8 @@
 // The pixel art: Claude, the tool in use and the backdrop, packed for a terminal Raster.
 import type { Kind } from '../types'
 
-export const COLUMNS = 44
-export const ROWS = 11
+export const COLUMNS = 28
+export const ROWS = 8
 const WIDTH = COLUMNS
 // Two pixels to a cell, one above the other.
 const HEIGHT = ROWS * 2
@@ -19,51 +19,48 @@ const COLORS: Record<string, number> = {
 }
 
 const BODY = [
-  '..oooooooooooo..',
-  '..oooooooooooo..',
-  '..okoooooooooko.',
-  '..oooooooooooooo',
-  '..oooooooooooooo',
-  'oooooooooooooo..',
-  'oooooooooooooo..',
-  '..oooooooooooo..',
+  '.ooooooooo.',
+  '.okoooooko.',
+  '.oooooooooo',
+  'oooooooooo.',
+  '.ooooooooo.',
 ]
+const BLINK = BODY.map(row => row.replaceAll('k', 'o'))
 const LEGS = [
-  ['...o.o....o.o...', '...o.o....o.o...'],
-  ['...o.o....o.o...', '..o..o...o..o...'],
+  ['..o.o.o.o..', '..o.o.o.o..'],
+  ['..o.o.o.o..', '.o..o.o..o.'],
 ]
-const FACE = BODY.map((row, y) => (y === 2 ? '..okooooooookoo.' : row))
 
 type Part = { x: number; y: number; art: string[] }
 
 const HAMMER: Part[] = [
-  { x: 21, y: 8, art: ['..wwww', '..wwww', '..bb..', '.bb...', 'bb....'] },
-  { x: 22, y: 11, art: ['.....ww', 'bbbbbww', '.....ww', '.....ww'] },
+  { x: 14, y: 6, art: ['..www', '..www', '.b...', 'b....'] },
+  { x: 14, y: 8, art: ['....ww', 'bbbbww', '....ww'] },
 ]
-const NAIL: Part = { x: 27, y: 15, art: ['.ww.', '.gg.', 'bbbbbbbb', 'bbbbbbbb'] }
-const SPARKS: Part = { x: 25, y: 11, art: ['y.......y', '.y.....y', '.........', 'yy.....yy'] }
+const NAIL: Part = { x: 17, y: 11, art: ['.ww.', 'bbbbbb', 'bbbbbb'] }
+const SPARKS: Part = { x: 15, y: 8, art: ['y......y', '.y....y.', '........', 'y......y'] }
 const WRENCH: Part[] = [
-  { x: 22, y: 7, art: ['.....w.w', '.....w.w', '.....www', '....ww..', '...ww...', '..ww....'] },
-  { x: 22, y: 10, art: ['......ww', '.....ww.', 'wwwwwww.', '.....ww.', '......ww'] },
+  { x: 13, y: 6, art: ['....w.w', '....www', '...ww..', '..ww...'] },
+  { x: 14, y: 8, art: ['....ww', 'wwwww.', '....ww'] },
 ]
 const SCREEN: Part[] = [
-  { x: 32, y: 6, art: ['gggggggggg', 'gkkkkkkkkg', 'gkckkkkkkg', 'gkkkkkkkkg', 'gkcccckkkg', 'gkkkkkkkkg', 'gggggggggg', '...gggg...'] },
-  { x: 32, y: 6, art: ['gggggggggg', 'gkkkkkkkkg', 'gkcccccckg', 'gkkkkkkkkg', 'gkcckkkkkg', 'gkkkkkkkkg', 'gggggggggg', '...gggg...'] },
+  { x: 20, y: 6, art: ['gggggggg', 'gkkkkkkg', 'gkckkkkg', 'gkkkkkkg', 'gkcccckg', 'gggggggg', '..gggg..'] },
+  { x: 20, y: 6, art: ['gggggggg', 'gkkkkkkg', 'gkcccckg', 'gkkkkkkg', 'gkcckkkg', 'gggggggg', '..gggg..'] },
 ]
-const PAPER: Part = { x: 29, y: 4, art: ['wwwwwwwww', 'wgggggwww', 'wwwwwwwww', 'wggggggww', 'wwwwwwwww', 'wggggwwww', 'wwwwwwwww', 'wgggggggw', 'wwwwwwwww', 'wwwwwwwww'] }
-const GLASS: Part = { x: 0, y: 0, art: ['.cccc..', 'c....c.', 'c.w..c.', 'c....c.', '.cccc..', '....bb.', '.....bb'] }
+const PAPER: Part = { x: 18, y: 4, art: ['wwwwwww', 'wgggwww', 'wwwwwww', 'wggggww', 'wwwwwww', 'wgggwww', 'wwwwwww', 'wgggggw', 'wwwwwww'] }
+const GLASS: Part = { x: 0, y: 0, art: ['.ccc..', 'c...c.', 'c...c.', '.ccc..', '....b.', '.....b'] }
 const DRIVER: Part[] = [
-  { x: 22, y: 11, art: ['rrrr.......', 'rrrrwwwwwww', 'rrrr.......'] },
-  { x: 23, y: 11, art: ['r.r........', '.r.rwwwwwww', 'r.r........'] },
+  { x: 14, y: 8, art: ['rrr......', 'rrrwwwwww', 'rrr......'] },
+  { x: 14, y: 8, art: ['r.r......', '.r.wwwwww', 'r.r......'] },
 ]
-const SCREW: Part = { x: 34, y: 10, art: ['bbbb', 'wwbb', 'wwbb', 'bbbb', 'bbbb', 'bbbb', 'bbbb', 'bbbb', 'bbbb'] }
+const SCREW: Part = { x: 23, y: 8, art: ['bbb', 'wbb', 'wbb', 'bbb', 'bbb', 'bbb'] }
 const HELMET: Part = {
   x: 0,
   y: 0,
-  art: ['.....wwwwww.....', '...ww......ww...', '..w.......ww..w.', '.w.............w', '.w.............w', 'w..............w', 'w..............w', '.w............w.', '..wwwwwwwwwwww..'],
+  art: ['....wwwww....', '..ww.....ww..', '.w.......ww.w', 'w...........w', 'w...........w', '.w.........w.', '..wwwwwwwww..'],
 }
 const SPARKLE = ['y.y', '.y.', 'y.y']
-const STARS: ReadonlyArray<readonly [number, number]> = [[3, 3], [38, 5], [33, 17], [7, 18], [41, 12], [27, 2]]
+const STARS: ReadonlyArray<readonly [number, number]> = [[1, 2], [23, 3], [22, 12], [2, 12], [25, 8], [18, 0]]
 
 const stamp = (pixels: string[], { x, y, art }: Part): void => {
   art.forEach((row, dy) => {
@@ -81,13 +78,13 @@ const stamp = (pixels: string[], { x, y, art }: Part): void => {
 const partsOf = (kind: Kind, frame: number): Part[] => {
   const beat = Math.floor(frame / 2) % 2
   const isFloating = kind === 'idle' || kind === 'done'
-  const bob = isFloating ? [0, 0, 1, 2, 2, 1][frame % 6]! : beat
-  const x = isFloating || kind === 'think' ? 14 : 6
-  const y = isFloating ? 7 + bob : 9 + (kind === 'think' ? 0 : bob)
+  const bob = isFloating ? [0, 0, 1, 2, 2, 1][frame % 6]! : 0
+  const x = isFloating ? 8 : kind === 'think' ? 6 : 3
+  const y = isFloating ? 5 + bob : 7
   // Floating legs paddle; working legs stay planted.
   const legs = LEGS[isFloating ? beat : 0]!
-  const claude: Part = { x, y, art: [...(frame % 24 === 23 ? BODY.map(r => r.replaceAll('k', 'o')) : FACE), ...legs] }
-  const ground: Part = { x: 0, y: 19, art: ['g'.repeat(WIDTH)] }
+  const claude: Part = { x, y, art: [...(frame % 24 === 23 ? BLINK : BODY), ...legs] }
+  const ground: Part = { x: 0, y: 14, art: ['g'.repeat(WIDTH)] }
 
   switch (kind) {
     case 'edit':
@@ -95,16 +92,17 @@ const partsOf = (kind: Kind, frame: number): Part[] => {
     case 'run':
       return [ground, claude, SCREEN[beat]!, WRENCH[beat]!]
     case 'read':
-      return [ground, claude, PAPER, { ...GLASS, x: 26 + [0, 2, 4, 6, 4, 2][frame % 6]!, y: 5 + (frame % 4) }]
+      return [ground, claude, PAPER, { ...GLASS, x: 15 + [0, 1, 3, 5, 3, 1][frame % 6]!, y: 4 + (frame % 4) }]
     case 'other':
       return [ground, claude, SCREW, DRIVER[frame % 2]!]
     case 'think': {
-      const dots = Array.from({ length: 1 + (Math.floor(frame / 2) % 3) }, (_, i) => ({ x: 28 + i * 4, y: 6 - i * 2, art: ['yy', 'yy'] }))
+      const dots = Array.from({ length: 1 + (Math.floor(frame / 2) % 3) }, (_, i) => ({ x: 18 + i * 3, y: 5 - i * 2, art: ['yy', 'yy'] }))
       return [ground, claude, ...dots]
     }
     default: {
       const stars = STARS.map(([sx, sy], i): Part => ({ x: sx, y: sy, art: (frame + i * 2) % 8 < 3 ? SPARKLE : ['...', '.g.'] }))
-      return [...stars, claude, ...(kind === 'idle' ? [{ ...HELMET, x, y: y - 4 }] : [])]
+      // The helmet sits around the head, one pixel wider than the body on each side.
+      return [...stars, claude, ...(kind === 'idle' ? [{ ...HELMET, x: x - 1, y: y - 3 }] : [])]
     }
   }
 }

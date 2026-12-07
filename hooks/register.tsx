@@ -8,7 +8,9 @@ import { IDLE, NO_COUNTS, kindOf, lineFor, recapOf, short } from './story'
 const PANE = 'replay'
 const STAGE = 'stage'
 const FRAME_MS = 180
-const PANE_ROWS = ROWS + 5
+const PANE_ROWS = ROWS + 3
+// Width asked for when the pane docks beside the transcript.
+const PANE_COLUMNS = COLUMNS + 4
 
 const story = atom({ plugin: 'replay', key: 'story' } as const, IDLE as Story)
 
@@ -34,7 +36,7 @@ export const register: Register = on => {
       return { text: 'Replay closed.' }
     }
 
-    await $.ui.open({ id: PANE, title: 'replay', focus: true, closeOnEscape: true, rows: PANE_ROWS })
+    await $.ui.open({ id: PANE, title: 'replay', focus: true, closeOnEscape: true, rows: PANE_ROWS, columns: PANE_COLUMNS })
     stop()
     timer = $.clock.every(FRAME_MS, () => {
       frame += 1

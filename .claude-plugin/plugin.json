@@ -1,1 +1,1 @@
-{ "name": "replay", "version": "0.1.0", "license": "MIT", "description": "/replay opens a pixel-art window of Claude working, with subtitles of what is being done.", "types": "./types/index.d.ts" }
+{ "name": "replay", "version": "0.2.0", "license": "MIT", "description": "/replay opens a pixel-art window of Claude working, with subtitles of what is being done.", "types": "./types/index.d.ts" }
